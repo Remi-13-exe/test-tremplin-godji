@@ -19,6 +19,8 @@ export default function ContactForm() {
     minute: "45m",
   });
 
+  const [status, setStatus] = useState("");
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -33,14 +35,56 @@ export default function ContactForm() {
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log(formData);
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  setStatus("sending"); // 🔥 affiche "Envoi en cours..."
+
+  const data = {
+    civilite: formData.civilite,
+    nom: formData.nom,
+    prenom: formData.prenom,
+    email: formData.email,
+    telephone: formData.telephone,
+    message_type: formData.messageType,
+    message: formData.message,
+    disponibilites: formData.disponibilites,
   };
+
+  try {
+    const response = await fetch("http://localhost:3001/messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    if (!response.ok) {
+      throw new Error("Erreur lors de l'envoi");
+    }
+
+    setStatus("success"); // 🔥 affiche "Message envoyé !"
+  } catch (error) {
+    setStatus("error"); // 🔥 affiche "Erreur"
+  }
+};
+
 
   return (
     <div className="contact-container">
       <h2>CONTACTEZ L’AGENCE</h2>
+{status === "sending" && (
+  <p style={{ color: "yellow", fontWeight: "bold" }}>Envoi en cours...</p>
+)}
+
+{status === "success" && (
+  <p style={{ color: "lightgreen", fontWeight: "bold" }}>Message envoyé avec succès !</p>
+)}
+
+{status === "error" && (
+  <p style={{ color: "red", fontWeight: "bold" }}>Erreur lors de l’envoi.</p>
+)}
 
       <form onSubmit={handleSubmit}>
         {/* COORDONNÉES */}
@@ -65,7 +109,7 @@ export default function ContactForm() {
           <input name="telephone" placeholder="Téléphone" onChange={handleChange} />
         </div>
 
-        {/* MESSAGE (À GAUCHE DANS LA MAQUETTE) */}
+        {/* MESSAGE */}
         <div className="section">
           <h3>VOTRE MESSAGE</h3>
 
@@ -84,7 +128,7 @@ export default function ContactForm() {
           <textarea name="message" placeholder="Votre message" onChange={handleChange} />
         </div>
 
-        {/* DISPONIBILITÉS (À DROITE DANS LA MAQUETTE) */}
+        {/* DISPONIBILITÉS */}
         <div className="section">
           <h3>DISPONIBILITÉS POUR UNE VISITE</h3>
 
@@ -93,18 +137,24 @@ export default function ContactForm() {
               <option>Lundi</option>
               <option>Mardi</option>
               <option>Mercredi</option>
+              <option>Jeudi</option>
+              <option>Vendredi</option>
             </select>
 
             <select value={dispo.heure} onChange={(e) => setDispo({ ...dispo, heure: e.target.value })}>
               <option>7h</option>
               <option>8h</option>
               <option>9h</option>
+              <option>10h</option>
+              <option>11h</option>
+              <option>12h</option>
             </select>
 
             <select value={dispo.minute} onChange={(e) => setDispo({ ...dispo, minute: e.target.value })}>
               <option>0m</option>
               <option>15m</option>
               <option>30m</option>
+              <option>45m</option>
             </select>
 
             <button type="button" onClick={handleAddDispo}>AJOUTER DISPO</button>

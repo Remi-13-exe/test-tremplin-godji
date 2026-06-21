@@ -25,3 +25,123 @@ html, body {
   margin: 0;
   padding: 0;
 }
+
+/* ============================================ */
+/* RESPONSIVE - HOME CONTAINER & OVERLAY       */
+/* ============================================ */
+
+/* --- 1. GRANDS ÉCRANS (1281px - 1920px) --- */
+@media screen and (min-width: 1281px) and (max-width: 1920px) {
+  .overlay {
+    max-width: 1100px;
+    padding: 0 40px;
+  }
+}
+
+/* --- 2. ÉCRANS STANDARD (1025px - 1280px) --- */
+@media screen and (min-width: 1025px) and (max-width: 1280px) {
+  .overlay {
+    max-width: 900px;
+    padding: 0 30px;
+  }
+}
+
+/* --- 3. TABLETTES (769px - 1024px) --- */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .home-container {
+    background-attachment: scroll; /* Évite les problèmes sur tablette */
+  }
+
+  .overlay {
+    max-width: 750px;
+    padding: 0 25px;
+  }
+}
+
+/* --- 4. MOBILE PAYSAGE & PETITES TABLETTES (600px - 768px) --- */
+@media screen and (min-width: 600px) and (max-width: 768px) {
+  .home-container {
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .overlay {
+    max-width: 100%;
+    padding: 0 20px;
+  }
+}
+
+/* --- 5. MOBILE PORTRAIT (481px - 599px) --- */
+@media screen and (min-width: 481px) and (max-width: 599px) {
+  .home-container {
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+  }
+
+  .overlay {
+    max-width: 100%;
+    padding: 0 15px;
+  }
+}
+
+/* --- 6. TRÈS PETITS ÉCRANS (< 480px) --- */
+@media screen and (max-width: 480px) {
+  .home-container {
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+  }
+
+  .overlay {
+    max-width: 100%;
+    padding: 0 12px;
+  }
+}
+
+/* --- 7. ULTRA-WIDE (> 1920px) --- */
+@media screen and (min-width: 1921px) {
+  .overlay {
+    max-width: 1400px;
+    padding: 0 60px;
+  }
+}
+
+/* --- 8. TRÈS GRANDS ÉCRANS (2560px et +) --- */
+@media screen and (min-width: 2560px) {
+  .overlay {
+    max-width: 1800px;
+    padding: 0 80px;
+  }
+}
+
+/* --- 9. GESTION DES HAUTEURS (pour les petits écrans en hauteur) --- */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+  .home-container {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .overlay {
+    max-width: 80%;
+    padding: 0 20px;
+  }
+}
+
+/* --- 10. ÉCRANS TRÈS PETITS EN HAUTEUR (ex: vieux smartphones) --- */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  .home-container {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .overlay {
+    max-width: 70%;
+    padding: 0 15px;
+  }
+}

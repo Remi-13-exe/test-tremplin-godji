@@ -1,5 +1,4 @@
 import ContactForm from "../components/ContactForm";
-import "./Home.css";
 
 export default function Home() {
   return (
