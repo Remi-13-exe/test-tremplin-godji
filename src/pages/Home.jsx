@@ -1,10 +1,16 @@
-import Form from "../components/Form";
+import ContactForm from "../components/ContactForm";
+import "./Home.css";
 
 export default function Home() {
   return (
-    <div className="home">
-      <h1>Formulaire de contact</h1>
-      <Form />
+    <div className="home-container">
+      <div className="overlay">
+        
+        
+
+        {/* AFFICHAGE DU FORMULAIRE */}
+        <ContactForm />
+      </div>
     </div>
   );
 }
