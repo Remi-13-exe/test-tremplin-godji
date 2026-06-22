@@ -2,264 +2,285 @@
 /* BASE & RESET                                */
 /* ============================================ */
 
+/* Reset des marges et du débordement pour le corps et la racine HTML */
 html, body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
+  width: 100%; /* Largeur totale de la fenêtre */
+  height: 100%; /* Hauteur totale de la fenêtre */
+  margin: 0; /* Suppression des marges par défaut */
+  padding: 0; /* Suppression des paddings par défaut */
+  overflow: hidden; /* Empêche le défilement sur le body (géré par le container) */
 }
 
 /* ============================================ */
 /* HOME CONTAINER                              */
 /* ============================================ */
 
+/* Conteneur principal de la page d'accueil - prend toute la hauteur de l'écran */
 .home-container {
-  width: 100%;
-  height: 100vh;
-  background-image: url("../assets/salon.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  width: 100%; /* Occupe toute la largeur */
+  height: 100vh; /* Hauteur égale à la hauteur de la fenêtre */
+  background-image: url("../assets/salon.png"); /* Image de fond personnalisée */
+  background-size: cover; /* L'image couvre tout l'espace sans déformation */
+  background-position: center; /* Centre l'image horizontalement et verticalement */
+  background-repeat: no-repeat; /* Empêche la répétition de l'image */
+  background-attachment: fixed; /* L'image reste fixe lors du défilement */
+  display: flex; /* Active le mode flexbox */
+  justify-content: center; /* Centre horizontalement les enfants */
+  align-items: center; /* Centre verticalement les enfants */
 }
 
+/* Couche de superposition pour contenir le formulaire avec une largeur maximale */
 .overlay {
-  width: 100%;
-  max-width: 1000px;
-  margin: 0;
-  padding: 0;
+  width: 100%; /* Occupe toute la largeur disponible */
+  max-width: 1000px; /* Limite la largeur pour éviter l'étirement sur grands écrans */
+  margin: 0; /* Supprime les marges extérieures */
+  padding: 0; /* Supprime les espacements intérieurs */
 }
 
 /* ============================================ */
 /* CONTACT CONTAINER                           */
 /* ============================================ */
 
+/* Conteneur principal du formulaire de contact - style vitré avec transparence */
 .contact-container {
-  background: rgba(0, 0, 0, 0.45);
-  border-radius: 20px;
-  padding: 70px;
-  width: 100%;
-  max-width: 1850px;
-  margin: auto;
-  color: white;
-  font-family: "Poppins", sans-serif;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
+  background: rgba(0, 0, 0, 0.45); /* Fond semi-transparent pour lisibilité */
+  border-radius: 20px; /* Coins arrondis */
+  padding: 70px; /* Espacement intérieur important pour aérer le contenu */
+  width: 100%; /* Largeur totale du conteneur parent */
+  max-width: 1850px; /* Largeur maximale pour grands écrans */
+  margin: auto; /* Centrage automatique horizontal */
+  color: white; /* Texte en blanc pour contraste avec fond sombre */
+  font-family: "Poppins", sans-serif; /* Police moderne et lisible */
+  display: flex; /* Active le mode flexbox */
+  flex-direction: column; /* Organisation verticale des éléments enfants */
+  gap: 25px; /* Espacement uniforme entre les enfants */
 }
 
 /* ============================================ */
 /* FORMULAIRE                                  */
 /* ============================================ */
 
+/* Style du formulaire - disposition en grille flexible */
 form {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 80px;
-  row-gap: 40px;
+  display: flex; /* Utilisation de flexbox pour la mise en page */
+  flex-wrap: wrap; /* Permet le retour à la ligne si les éléments ne tiennent pas */
+  justify-content: space-between; /* Espacement égal entre les éléments */
+  column-gap: 80px; /* Espacement horizontal important entre les colonnes */
+  row-gap: 40px; /* Espacement vertical entre les lignes */
 }
 
 /* ============================================ */
 /* SECTIONS                                    */
 /* ============================================ */
 
+/* Chaque section représente un groupe de champs du formulaire */
 .section {
-  flex: 1;
-  min-width: 300px;
-  margin-bottom: 35px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  flex: 1; /* Chaque section occupe un espace égal disponible */
+  min-width: 300px; /* Largeur minimale pour éviter l'écrasement sur petits écrans */
+  margin-bottom: 35px; /* Espacement en bas pour séparer les sections */
+  padding-bottom: 10px; /* Espacement interne bas pour séparation visuelle */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15); /* Ligne fine semi-transparente comme séparateur */
 }
 
+/* Dernière section - sans bordure inférieure pour éviter un double trait */
 .section:last-of-type {
-  border-bottom: none;
-  margin-bottom: 20px;
+  border-bottom: none; /* Suppression de la bordure pour la dernière section */
+  margin-bottom: 20px; /* Réduction de l'espacement pour la dernière section */
 }
 
 /* ============================================ */
 /* TITRES                                      */
 /* ============================================ */
 
+/* Titre principal du formulaire (h2) */
 h2 {
-  text-align: left;
-  font-size: 2rem;
-  font-weight: 600;
-  margin-bottom: 10px;
+  text-align: left; /* Alignement à gauche */
+  font-size: 2rem; /* Taille de police grande pour le titre */
+  font-weight: 600; /* Gras semi-épais */
+  margin-bottom: 10px; /* Espacement sous le titre */
 }
 
+/* Sous-titres des sections (h3) - plus petits et discrets */
 .section h3 {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 15px;
+  font-size: 1rem; /* Taille standard pour les sous-titres */
+  font-weight: 600; /* Gras semi-épais pour distinction */
+  margin-bottom: 15px; /* Espacement sous le sous-titre */
 }
 
 /* ============================================ */
 /* RADIO GROUP                                 */
 /* ============================================ */
 
+/* Groupe de boutons radio - disposition horizontale */
 .radio-group {
-  display: flex;
-  gap: 20px;
-  margin-bottom: 15px;
+  display: flex; /* Organisation en ligne (flex) */
+  gap: 20px; /* Espacement horizontal entre les options */
+  margin-bottom: 15px; /* Espacement en bas du groupe */
 }
 
+/* Chaque option radio - alignement des éléments enfants */
 .radio-group label {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-weight: 500;
-  white-space: nowrap;
+  display: flex; /* Activation flexbox pour aligner radio + texte */
+  align-items: center; /* Alignement vertical au centre */
+  gap: 5px; /* Espacement entre le bouton radio et son texte */
+  font-weight: 500; /* Gras moyen pour le texte */
+  white-space: nowrap; /* Empêche le retour à la ligne du texte */
 }
 
 /* ============================================ */
 /* INPUTS                                       */
 /* ============================================ */
 
+/* Groupe pour des champs côte à côte (ex: prénom + nom) */
 .input-group {
-  display: flex;
-  gap: 20px;
-  margin-bottom: 15px;
+  display: flex; /* Disposition horizontale */
+  gap: 20px; /* Espacement entre les champs */
+  margin-bottom: 15px; /* Espacement en bas du groupe */
 }
 
+/* Style commun pour les champs de formulaire (input, select, textarea) */
 input,
 select,
 textarea {
-  width: 100%;
-  padding: 12px 18px;
-  border-radius: 25px;
-  border: none;
-  outline: none;
-  font-size: 1rem;
-  background: rgba(255, 255, 255, 0.85);
-  color: #333;
-  margin-bottom: 12px;
+  width: 100%; /* Occupe toute la largeur disponible */
+  padding: 12px 18px; /* Espacement intérieur confortable */
+  border-radius: 25px; /* Coins très arrondis pour un style moderne */
+  border: none; /* Suppression de la bordure par défaut */
+  outline: none; /* Suppression du contour de focus par défaut */
+  font-size: 1rem; /* Taille de police standard */
+  background: rgba(255, 255, 255, 0.85); /* Fond blanc semi-transparent */
+  color: #333; /* Texte sombre pour bonne lisibilité */
+  margin-bottom: 12px; /* Espacement entre les champs */
 }
 
+/* Style spécifique pour les zones de texte (textarea) */
 textarea {
-  min-height: 120px;
-  resize: none;
+  min-height: 120px; /* Hauteur minimale pour zone de saisie texte */
+  resize: none; /* Désactive la redimension manuelle par l'utilisateur */
 }
 
 /* ============================================ */
 /* DISPONIBILITÉS                              */
 /* ============================================ */
 
+/* Groupe pour gérer les disponibilités (ex: planning) */
 .dispo-group {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  margin-bottom: 15px;
+  display: flex; /* Disposition en ligne */
+  gap: 10px; /* Espacement entre les éléments */
+  align-items: center; /* Alignement vertical au centre */
+  margin-bottom: 15px; /* Espacement en bas */
 }
 
+/* Bouton pour ajouter des disponibilités */
 .dispo-group button {
-  background: #311d69;
-  color: white;
-  border: none;
-  padding: 10px 30px;
-  border-radius: 25px;
-  font-weight: bold;
-  cursor: pointer;
+  background: #311d69; /* Fond violet foncé */
+  color: white; /* Texte blanc */
+  border: none; /* Suppression de la bordure */
+  padding: 10px 30px; /* Espacement intérieur */
+  border-radius: 25px; /* Coins arrondis */
+  font-weight: bold; /* Texte en gras */
+  cursor: pointer; /* Curseur main pour indiquer l'interaction */
 }
 
+/* Liste des disponibilités ajoutées - affichage en flex */
 .dispo-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: flex; /* Disposition en ligne */
+  flex-wrap: wrap; /* Retour à la ligne si nécessaire */
+  gap: 10px; /* Espacement entre les tags */
 }
 
+/* Tag représentant une disponibilité */
 .dispo-tag {
-  background: rgba(255, 255, 255, 0.25);
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.25); /* Fond blanc très transparent */
+  padding: 6px 12px; /* Espacement intérieur compact */
+  border-radius: 20px; /* Coins arrondis pour un style "badge" */
+  font-size: 0.9rem; /* Taille légèrement réduite */
 }
 
 /* ============================================ */
 /* BOUTON ENVOYER                              */
 /* ============================================ */
 
+/* Bouton de soumission du formulaire */
 .submit-btn {
-  background: #f7a600;
-  border: none;
-  padding: 14px 50px;
-  border-radius: 25px;
-  color: white;
-  font-size: 1.1rem;
-  font-weight: bold;
-  cursor: pointer;
-  align-self: flex-end;
-  margin-top: 10px;
-  transition: background 0.3s ease;
+  background: #f7a600; /* Fond orange doré */
+  border: none; /* Suppression de la bordure */
+  padding: 14px 50px; /* Espacement intérieur généreux */
+  border-radius: 25px; /* Coins arrondis */
+  color: white; /* Texte blanc pour contraster */
+  font-size: 1.1rem; /* Taille légèrement augmentée */
+  font-weight: bold; /* Texte en gras */
+  cursor: pointer; /* Curseur main */
+  align-self: flex-end; /* Positionne le bouton à droite du conteneur */
+  margin-top: 10px; /* Espacement par rapport aux éléments précédents */
+  transition: background 0.3s ease; /* Animation douce au survol */
 }
 
+/* Effet de survol du bouton - assombrissement */
 .submit-btn:hover {
-  background: #e09500;
+  background: #e09500; /* Orange légèrement plus foncé */
 }
 
 /* ============================================ */
 /* RESPONSIVE TABLETTE                         */
 /* ============================================ */
 
+/* Ajustements pour les écrans de type tablette (jusqu'à 1024px) */
 @media screen and (max-width: 1024px) {
   .contact-container {
-    padding: 35px 30px;
-    max-width: 95%;
-    border-radius: 15px;
-    gap: 20px;
+    padding: 35px 30px; /* Réduction de l'espacement intérieur */
+    max-width: 95%; /* Largeur plus adaptable */
+    border-radius: 15px; /* Coins légèrement moins arrondis */
+    gap: 20px; /* Réduction de l'espacement */
   }
 
   form {
-    column-gap: 40px;
-    row-gap: 25px;
+    column-gap: 40px; /* Réduction de l'espacement horizontal */
+    row-gap: 25px; /* Réduction de l'espacement vertical */
   }
 
   .section {
-    min-width: 250px;
-    margin-bottom: 25px;
-    padding-bottom: 8px;
+    min-width: 250px; /* Largeur minimale réduite */
+    margin-bottom: 25px; /* Espacement réduit */
+    padding-bottom: 8px; /* Padding réduit */
   }
 
   h2 {
-    font-size: 1.7rem;
+    font-size: 1.7rem; /* Taille de titre légèrement réduite */
   }
 
   .section h3 {
-    font-size: 0.9rem;
+    font-size: 0.9rem; /* Sous-titre légèrement plus petit */
   }
 
   input,
   select,
   textarea {
-    padding: 10px 16px;
-    font-size: 0.9rem;
-    border-radius: 22px;
-    margin-bottom: 10px;
+    padding: 10px 16px; /* Padding réduit */
+    font-size: 0.9rem; /* Texte légèrement plus petit */
+    border-radius: 22px; /* Coins moins arrondis */
+    margin-bottom: 10px; /* Espacement réduit */
   }
 
   textarea {
-    min-height: 100px;
+    min-height: 100px; /* Hauteur minimale réduite */
   }
 
   .radio-group {
-    gap: 15px;
+    gap: 15px; /* Espacement réduit */
   }
 
   .radio-group label {
-    font-size: 0.9rem;
+    font-size: 0.9rem; /* Texte légèrement plus petit */
   }
 
   .input-group {
-    gap: 15px;
+    gap: 15px; /* Espacement réduit */
   }
 
   .submit-btn {
-    padding: 12px 35px;
-    font-size: 1rem;
+    padding: 12px 35px; /* Padding réduit */
+    font-size: 1rem; /* Taille de police standard */
   }
 }
 
@@ -267,114 +288,116 @@ textarea {
 /* RESPONSIVE TELEPHONE                        */
 /* ============================================ */
 
+/* Ajustements pour les écrans de téléphone (jusqu'à 768px) */
 @media screen and (max-width: 768px) {
+  /* Activation du défilement pour les petits écrans */
   html, body {
-    overflow-y: auto;
+    overflow-y: auto; /* Défilement vertical autorisé */
   }
 
   .home-container {
-    height: auto;
-    min-height: 100vh;
-    padding: 20px 15px;
-    background-attachment: scroll;
-    align-items: flex-start;
+    height: auto; /* Hauteur automatique (s'adapte au contenu) */
+    min-height: 100vh; /* Hauteur minimale égale à l'écran */
+    padding: 20px 15px; /* Espacement intérieur pour l'air */
+    background-attachment: scroll; /* L'image de fond défile avec le contenu */
+    align-items: flex-start; /* Alignement en haut pour commencer par le formulaire */
   }
 
   .overlay {
-    max-width: 100%;
-    margin: 0 auto;
+    max-width: 100%; /* Utilise toute la largeur */
+    margin: 0 auto; /* Centrage automatique */
   }
 
   .contact-container {
-    padding: 20px 15px;
-    border-radius: 12px;
-    gap: 15px;
+    padding: 20px 15px; /* Padding réduit pour plus d'espace */
+    border-radius: 12px; /* Coins moins arrondis */
+    gap: 15px; /* Espacement réduit */
   }
 
   form {
-    flex-direction: column;
-    column-gap: 0;
-    row-gap: 15px;
+    flex-direction: column; /* Les sections s'empilent verticalement */
+    column-gap: 0; /* Pas d'espacement horizontal */
+    row-gap: 15px; /* Espacement vertical réduit */
   }
 
   .section {
-    min-width: 100%;
-    margin-bottom: 15px;
-    padding-bottom: 12px;
+    min-width: 100%; /* Chaque section prend toute la largeur */
+    margin-bottom: 15px; /* Espacement réduit */
+    padding-bottom: 12px; /* Padding réduit */
   }
 
   .section:last-of-type {
-    margin-bottom: 10px;
+    margin-bottom: 10px; /* Espacement minimal pour la dernière */
   }
 
   h2 {
-    font-size: 1.4rem;
-    margin-bottom: 8px;
+    font-size: 1.4rem; /* Taille de titre adaptée au mobile */
+    margin-bottom: 8px; /* Espacement réduit */
   }
 
   .section h3 {
-    font-size: 0.85rem;
-    margin-bottom: 12px;
+    font-size: 0.85rem; /* Taille adaptée */
+    margin-bottom: 12px; /* Espacement réduit */
   }
 
   .radio-group {
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
+    flex-wrap: wrap; /* Les options passent à la ligne si nécessaire */
+    gap: 10px; /* Espacement réduit */
+    margin-bottom: 12px; /* Espacement réduit */
   }
 
   .radio-group label {
-    white-space: normal;
-    font-size: 0.85rem;
+    white-space: normal; /* Le texte peut passer à la ligne */
+    font-size: 0.85rem; /* Taille adaptée */
   }
 
   .input-group {
-    flex-direction: column;
-    gap: 0;
+    flex-direction: column; /* Les champs s'empilent verticalement */
+    gap: 0; /* Pas d'espacement entre les champs */
   }
 
   input,
   select,
   textarea {
-    padding: 10px 14px;
-    font-size: 0.85rem;
-    border-radius: 20px;
-    margin-bottom: 10px;
-    box-sizing: border-box;
+    padding: 10px 14px; /* Padding adapté */
+    font-size: 0.85rem; /* Taille de texte adaptée */
+    border-radius: 20px; /* Coins arrondis */
+    margin-bottom: 10px; /* Espacement standard */
+    box-sizing: border-box; /* Le padding est inclus dans la largeur */
   }
 
   textarea {
-    min-height: 80px;
+    min-height: 80px; /* Hauteur minimale réduite */
   }
 
   .dispo-group {
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-wrap: wrap; /* Les éléments passent à la ligne */
+    gap: 8px; /* Espacement réduit */
   }
 
   .dispo-group button {
-    padding: 8px 12px;
-    font-size: 0.8rem;
-    border-radius: 18px;
+    padding: 8px 12px; /* Padding compact */
+    font-size: 0.8rem; /* Taille adaptée */
+    border-radius: 18px; /* Coins arrondis */
   }
 
   .dispo-list {
-    gap: 8px;
+    gap: 8px; /* Espacement réduit */
   }
 
   .dispo-tag {
-    font-size: 0.8rem;
-    padding: 5px 10px;
-    border-radius: 18px;
+    font-size: 0.8rem; /* Taille adaptée */
+    padding: 5px 10px; /* Padding réduit */
+    border-radius: 18px; /* Coins arrondis */
   }
 
   .submit-btn {
-    align-self: center;
-    width: 100%;
-    padding: 12px 20px;
-    font-size: 0.95rem;
-    border-radius: 22px;
-    margin-top: 5px;
+    align-self: center; /* Centré horizontalement */
+    width: 100%; /* Prend toute la largeur */
+    padding: 12px 20px; /* Padding adapté */
+    font-size: 0.95rem; /* Taille adaptée */
+    border-radius: 22px; /* Coins arrondis */
+    margin-top: 5px; /* Espacement minimal */
   }
 }
 
@@ -382,66 +405,67 @@ textarea {
 /* RESPONSIVE PETITS TELEPHONES                 */
 /* ============================================ */
 
+/* Ajustements pour les très petits téléphones (jusqu'à 480px) */
 @media screen and (max-width: 480px) {
   .home-container {
-    padding: 10px 10px;
+    padding: 10px 10px; /* Padding très réduit */
   }
 
   .contact-container {
-    padding: 15px 12px;
-    border-radius: 10px;
-    gap: 12px;
+    padding: 15px 12px; /* Padding très réduit */
+    border-radius: 10px; /* Coins moins arrondis */
+    gap: 12px; /* Espacement minimal */
   }
 
   h2 {
-    font-size: 1.2rem;
-    margin-bottom: 6px;
+    font-size: 1.2rem; /* Titre plus petit */
+    margin-bottom: 6px; /* Espacement minimal */
   }
 
   .section h3 {
-    font-size: 0.8rem;
-    margin-bottom: 10px;
+    font-size: 0.8rem; /* Sous-titre très petit */
+    margin-bottom: 10px; /* Espacement minimal */
   }
 
   .radio-group {
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 8px; /* Espacement très réduit */
+    margin-bottom: 10px; /* Espacement minimal */
   }
 
   .radio-group label {
-    font-size: 0.8rem;
-    gap: 4px;
+    font-size: 0.8rem; /* Texte très petit */
+    gap: 4px; /* Espacement minimal */
   }
 
   input,
   select,
   textarea {
-    padding: 8px 12px;
-    font-size: 0.8rem;
-    border-radius: 18px;
-    margin-bottom: 8px;
+    padding: 8px 12px; /* Padding très compact */
+    font-size: 0.8rem; /* Texte très petit */
+    border-radius: 18px; /* Coins arrondis */
+    margin-bottom: 8px; /* Espacement minimal */
   }
 
   textarea {
-    min-height: 60px;
+    min-height: 60px; /* Hauteur minimale très réduite */
   }
 
   .dispo-group button {
-    padding: 6px 10px;
-    font-size: 0.75rem;
-    border-radius: 15px;
+    padding: 6px 10px; /* Padding très compact */
+    font-size: 0.75rem; /* Texte très petit */
+    border-radius: 15px; /* Coins arrondis */
   }
 
   .dispo-tag {
-    font-size: 0.75rem;
-    padding: 4px 8px;
-    border-radius: 15px;
+    font-size: 0.75rem; /* Texte très petit */
+    padding: 4px 8px; /* Padding très compact */
+    border-radius: 15px; /* Coins arrondis */
   }
 
   .submit-btn {
-    padding: 10px 16px;
-    font-size: 0.85rem;
-    border-radius: 20px;
+    padding: 10px 16px; /* Padding adapté */
+    font-size: 0.85rem; /* Taille adaptée */
+    border-radius: 20px; /* Coins arrondis */
   }
 }
 
@@ -449,45 +473,46 @@ textarea {
 /* RESPONSIVE TRES PETITS TELEPHONES            */
 /* ============================================ */
 
+/* Ajustements pour les très petits écrans (jusqu'à 360px) */
 @media screen and (max-width: 360px) {
   .contact-container {
-    padding: 10px 8px;
-    border-radius: 8px;
-    gap: 10px;
+    padding: 10px 8px; /* Padding extrêmement réduit */
+    border-radius: 8px; /* Coins très peu arrondis */
+    gap: 10px; /* Espacement minimal */
   }
 
   h2 {
-    font-size: 1rem;
+    font-size: 1rem; /* Titre très petit */
   }
 
   .section h3 {
-    font-size: 0.7rem;
+    font-size: 0.7rem; /* Sous-titre très petit */
   }
 
   input,
   select,
   textarea {
-    padding: 6px 10px;
-    font-size: 0.7rem;
-    border-radius: 15px;
-    margin-bottom: 6px;
+    padding: 6px 10px; /* Padding très compact */
+    font-size: 0.7rem; /* Texte très petit */
+    border-radius: 15px; /* Coins arrondis */
+    margin-bottom: 6px; /* Espacement minimal */
   }
 
   textarea {
-    min-height: 50px;
+    min-height: 50px; /* Hauteur minimale minimale */
   }
 
   .radio-group label {
-    font-size: 0.7rem;
+    font-size: 0.7rem; /* Texte très petit */
   }
 
   .dispo-tag {
-    font-size: 0.65rem;
-    padding: 3px 6px;
+    font-size: 0.65rem; /* Texte très petit */
+    padding: 3px 6px; /* Padding très compact */
   }
 
   .submit-btn {
-    padding: 8px 12px;
-    font-size: 0.75rem;
+    padding: 8px 12px; /* Padding très compact */
+    font-size: 0.75rem; /* Texte très petit */
   }
 }

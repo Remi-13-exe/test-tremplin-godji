@@ -1,56 +1,17 @@
 {
   "messages": [
     {
-      "civilite": "",
-      "nom": "Godji",
-      "prenom": "Remi",
-      "email": "rgodji16@ gmail.com",
-      "telephone": "0641814638",
-      "message_type": "Demande de visite",
-      "message": "CADA",
-      "disponibilites": [
-        "Lundi à 9h45m"
-      ],
-      "id": "Ioglikl83Mw"
-    },
-    {
       "civilite": "M",
-      "nom": "godji",
-      "prenom": "remi",
-      "email": "rgodji16@gmail.com",
-      "telephone": "0641814638",
-      "message_type": "Plus de photos",
-      "message": "CACACACACACAA",
-      "disponibilites": [
-        "Lundi à 9h45m"
-      ],
-      "id": "DpKXYn0bGPs"
-    },
-    {
-      "civilite": "M",
-      "nom": "godji",
-      "prenom": "remi",
-      "email": "rgodji16@gmail.com",
-      "telephone": "0641814638",
-      "message_type": "Plus de photos",
-      "message": "CACACACACACAA",
-      "disponibilites": [
-        "Lundi à 9h45m"
-      ],
-      "id": "xAT_pYrSclM"
-    },
-    {
-      "civilite": "M",
-      "nom": "Godji",
-      "prenom": "Remi",
+      "nom": "GODJI",
+      "prenom": "REMI",
       "email": "rgodji16@gmail.com",
       "telephone": "0641814638",
       "message_type": "Demande de visite",
-      "message": "GF.G",
+      "message": "test",
       "disponibilites": [
-        "Lundi à 9h45m"
+        "Lundi à 9h30m"
       ],
-      "id": "hjqn38pOx-k"
+      "id": "VEERPdsUZ3M"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
